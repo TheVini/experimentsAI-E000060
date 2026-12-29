@@ -1,0 +1,165 @@
+id: E000060
+title: 'Memory sections loaded on demand with real project documents and two local models: does the result of E000023 hold?'
+slug: memory-real-files
+status: concluded
+derived_from: E000023
+techniques:
+- memory sections loaded on demand (BM25 top-k, model-selected section) against the whole file
+- real project documents (READMEs of 12 concluded experiments of this repository) split into sections at headings
+- questions written by a local model, in a lexical and a paraphrased version, kept only if answerable from the gold section
+- 'two local models: Qwen2.5-7B-Instruct-AWQ and Phi-4-mini-instruct'
+- exact McNemar test with Holm correction and paired bootstrap equivalence
+references:
+- title: Comparative Approaches to Agent Retrieval over Large Skill Libraries (arXiv:2608.06196), found in the 2026-12-29
+    searches
+  url: https://arxiv.org/abs/2608.06196
+  reason: sparse on-demand retrieval cut tokens by about 98.8% against loading the whole catalogue, with the ranker missing
+    about a quarter of realistic queries
+- title: 'MemoryTax: The Bitter Lesson of Agent Memory (arXiv:2610.29823), found in the 2026-12-29 searches'
+  url: https://arxiv.org/abs/2610.29823
+  reason: 'BM25 against full context on memory tasks: tie with one model, full context ahead with another'
+- title: 'Agent READMEs: An Empirical Study of Context Files for Agentic Coding (arXiv:2511.12884), found in the 2026-12-29
+    searches'
+  url: https://arxiv.org/abs/2511.12884
+  reason: real context files of agents (AGENTS.md, CLAUDE.md); not used as data here because of licensing
+- title: E000023 (this repository)
+  url: https://github.com/TheVini/experimentsAI-E000023
+  reason: 'parent: synthetic memory files, one model, a 50/50 mix of question styles'
+fields:
+- agent memory files
+- context engineering
+- LLM evaluation
+hypothesis:
+  h1: 'With real project documents as memory files (the READMEs of 12 concluded experiments, 12 to 18 sections each, up to
+    about 6 000 tokens) and, for each of two local models (Qwen2.5-7B-Instruct-AWQ and Phi-4-mini-instruct, greedy decoding),
+    (a) on lexical questions, loading the 2 sections ranked highest by BM25 (`bm25_k2`) is equivalent to loading the whole
+    file (`always`): the 90% paired bootstrap interval of the accuracy difference lies within +-5 pp; and (b) on paraphrased
+    questions, `bm25_k2` answers fewer questions than `always` and `llm_select` (the model names the needed section from an
+    index of one-line descriptions) answers more than `bm25_k2` (exact McNemar test on paired questions, Holm over the 4 comparisons,
+    alpha 0.05). H1 holds when both equivalences and all four comparisons are confirmed.'
+  h0: At least one equivalence is not shown or at least one of the four comparisons is not significant in the stated direction.
+  preregistered_on: '2026-12-29'
+  preregistered_commit: 925b60db
+authors:
+- family-names: Gomes de Barros
+  given-names: Vinicius
+  orcid: https://orcid.org/0009-0008-5124-9603
+version: 1.0.0
+license:
+  code: MIT
+  text: CC-BY-4.0
+keywords:
+- memory files
+- retrieval
+- BM25
+- real documents
+- Phi-4-mini
+- Qwen2.5
+pros:
+- Real project documents instead of generated memory files, a second model, and accuracy by mix of question styles, which
+  removes three limits of E000023
+- Pre-registered family of tests with exact McNemar, Holm and a paired bootstrap equivalence interval
+- 'Reports the trade-off in tokens: 86% fewer tokens with bm25_k2, with the accuracy cost by question mix'
+cons:
+- Only 46 question pairs after the answerability filter, so the intervals are wide and no pre-registered test could be confirmed
+- The question writer is one of the two evaluated models and the questions are filtered by that writer
+- Twelve READMEs of one repository are technical prose, not short rule-style memory files
+- Paraphrase is measured by content-word overlap, not judged by people
+potential_benefits: 'Practical: for a memory file of about 4 000 tokens, loading the two best BM25 sections saved 86% of the
+  tokens and did not lose accuracy on questions that reuse the file''s words (up to +8.7 pp for Qwen), but lost 11 to 17 points
+  when the question was a paraphrase; a fallback to the whole file when the top score is low, or a hybrid with embeddings,
+  is the obvious next test'
+conclusion: 'H1 is not supported: neither equivalence was shown and none of the four paraphrase comparisons was confirmed.
+  On 46 question pairs about 12 real READMEs (12 to 18 sections each, about 4 200 tokens per file), loading the 2 sections
+  ranked highest by BM25 (bm25_k2) used 568 tokens against 4 204 for the whole file (86% fewer). On lexical questions bm25_k2
+  was not worse than the whole file: Qwen2.5-7B-Instruct-AWQ 87.0% against 78.3% (+8.7 pp, 90% CI [+0.0, +17.4]) and Phi-4-mini-instruct
+  82.6% against 82.6% (0.0 pp, CI [-8.7, +8.7]); equivalence within 5 pp was not shown for either (interval too wide with
+  46 pairs). On paraphrased questions bm25_k2 lost accuracy: 65.2% against 76.1% (Qwen) and 58.7% against 76.1% (Phi), but
+  only 5 against 10 and 2 against 10 discordant pairs, Holm p 0.905 and 0.154, so the pre-registered loss was not confirmed;
+  the gold section was in the context in 70% of the paraphrased questions. llm_select (the model names the section from an
+  index of one-line descriptions) was not better than bm25_k2 (Qwen 63.0% against 65.2%, Phi 67.4% against 58.7%, Holm p 1
+  and 0.909) and was worse on lexical questions (56.5% and 69.6%). Exploratory mixes: bm25_k2 matches or beats the whole file
+  up to about 50% paraphrased questions for Qwen and up to about 25% for Phi, and falls behind above that. Limits: 46 pairs
+  written by Qwen (one of the two evaluated models) and filtered by answerability, twelve READMEs of one repository, two small
+  models, a window of 7 680 tokens, a lexical and paraphrased split measured by content-word overlap.'
+abstract: 'Loading only the best-matching sections of a memory file saves tokens but can miss answers. This experiment tests
+  that trade-off on real documents: the READMEs of 12 concluded experiments of this repository, split into sections, with
+  46 question pairs (a question that reuses the file''s words and a paraphrase) written and filtered by a local model, and
+  two local models (Qwen2.5-7B-Instruct-AWQ and Phi-4-mini-instruct). Loading the 2 top BM25 sections used 86% fewer tokens
+  than the whole file and was as accurate on lexical questions (87.0% against 78.3% for Qwen, 82.6% against 82.6% for Phi),
+  but lost 11 to 17 points on paraphrased questions (65.2% and 58.7% against 76.1%); a model-selected section was no better.
+  The pre-registered hypothesis was not supported because no equivalence was shown and none of the four comparisons passed
+  Holm correction with 46 pairs.'
+concluded_on: '2026-12-29'
+findings:
+- id: F-275
+  kind: inconclusive
+  statement: On real documents (12 READMEs, 46 question pairs, two local models) the two top BM25 sections used 86% fewer
+    tokens than the whole file; on lexical questions accuracy was equal or higher (Qwen 87.0% against 78.3%, Phi 82.6% against
+    82.6%), on paraphrased questions lower (65.2% and 58.7% against 76.1%), but no equivalence within 5 pp was shown and none
+    of the four paraphrase comparisons passed Holm (p 0.905 to 1); H1 not supported.
+- id: F-276
+  kind: exploratory
+  statement: By mix of question styles, bm25_k2 matched or beat the whole file up to about 50% paraphrased questions for Qwen
+    and about 25% for Phi; model-selected sections (llm_select) were the least accurate arm on lexical questions (56.5% Qwen,
+    69.6% Phi) and gave 63.0% and 67.4% on paraphrased ones; the gold section was in the BM25 top 2 for 70% of paraphrased
+    questions.
+ers:
+  conclusion:
+    date: '2026-12-29'
+    N: 2.0
+    E: 2.0
+    R: 3.0
+    trl: 3
+    A: 1.5
+    C: 2.5
+    justification:
+      N: 'The two 2026-12-29 searches (snippet-level) found studies of on-demand skill loading (about a quarter of realistic
+        queries missed), BM25 against full context on memory tasks with model-dependent results, and datasets of real agent
+        context files; none measures BM25 top-k and model-selected sections on real project documents with lexical and paraphrased
+        questions in two small local models; this is a replication of E000023 on real files: 2.0.'
+      E: 'Pre-registered family with exact McNemar, Holm and a paired bootstrap equivalence interval, two models and real
+        documents; but with only 46 question pairs neither equivalence was shown and none of the four comparisons was confirmed,
+        so the evidence is a bounded descriptive trade-off rather than a decision: 2.0.'
+      R: 'Pinned uv.lock, committed code, configs, document sections and questions stored in results, plan pushed before the
+        final run (commit 925b60db); the questions come from a model run, so regenerating them can give different pairs (the
+        stored ones are used by default); 01:01:17 of summed run time (smoke tests and two question generations included);
+        no clean-clone run and no third-party reproduction: 3.0.'
+      T: 'TRL 3: a controlled test on real documents with two local models and a retrieval baseline; not integrated in an
+        agent.'
+      A: 'Gives numbers for a practical trade-off (86% fewer tokens against up to 17 points lost on paraphrased questions)
+        but nothing was confirmed and the document type and the number of questions limit direct use: 1.5.'
+      C: 'Memory files and on-demand context loading for agents are an active 2026 topic (the references came from the two
+        searches): 2.5.'
+    search_queries:
+    - dataset of AGENTS.md CLAUDE.md files from open source GitHub repositories permissive license empirical study
+    - on-demand loading of memory file sections vs full context agent skills retrieval BM25 paraphrased queries miss rate
+  last_commit:
+    date: '2026-12-29'
+    N: 2.0
+    E: 2.0
+    R: 3.0
+    trl: 3
+    A: 1.5
+    C: 2.5
+    justification:
+      N: 'The two 2026-12-29 searches (snippet-level) found studies of on-demand skill loading (about a quarter of realistic
+        queries missed), BM25 against full context on memory tasks with model-dependent results, and datasets of real agent
+        context files; none measures BM25 top-k and model-selected sections on real project documents with lexical and paraphrased
+        questions in two small local models; this is a replication of E000023 on real files: 2.0.'
+      E: 'Pre-registered family with exact McNemar, Holm and a paired bootstrap equivalence interval, two models and real
+        documents; but with only 46 question pairs neither equivalence was shown and none of the four comparisons was confirmed,
+        so the evidence is a bounded descriptive trade-off rather than a decision: 2.0.'
+      R: 'Pinned uv.lock, committed code, configs, document sections and questions stored in results, plan pushed before the
+        final run (commit 925b60db); the questions come from a model run, so regenerating them can give different pairs (the
+        stored ones are used by default); 01:01:17 of summed run time (smoke tests and two question generations included);
+        no clean-clone run and no third-party reproduction: 3.0.'
+      T: 'TRL 3: a controlled test on real documents with two local models and a retrieval baseline; not integrated in an
+        agent.'
+      A: 'Gives numbers for a practical trade-off (86% fewer tokens against up to 17 points lost on paraphrased questions)
+        but nothing was confirmed and the document type and the number of questions limit direct use: 1.5.'
+      C: 'Memory files and on-demand context loading for agents are an active 2026 topic (the references came from the two
+        searches): 2.5.'
+    search_queries:
+    - dataset of AGENTS.md CLAUDE.md files from open source GitHub repositories permissive license empirical study
+    - on-demand loading of memory file sections vs full context agent skills retrieval BM25 paraphrased queries miss rate

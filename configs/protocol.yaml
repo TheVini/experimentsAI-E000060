@@ -1,0 +1,12 @@
+# E000060 protocol (fixed before the final stage)
+files: 12                  # first 12 concluded experiments' READMEs (by id) with at least 12 usable sections (src/docs.py); stored in results/docs.json
+sections_per_file_questions: 10   # sections sampled per file for questions (seeded)
+question_seed: 20261260
+question_writer: Qwen/Qwen2.5-7B-Instruct-AWQ   # writes one lexical and one paraphrased question per sampled section; kept only if both are answered correctly from the gold section alone (by the writer model)
+window: 7680
+arms: [always, bm25_k1, bm25_k2, llm_select]
+models: [qwen, phi]
+mix_shares: [0.0, 0.25, 0.5, 0.75, 1.0]   # exploratory: share of paraphrased questions in the mix
+equivalence_margin_pp: 5
+bootstrap: 5000
+bootstrap_seed: 20261261

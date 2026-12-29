@@ -1,0 +1,22 @@
+{
+  "title": "E000060: Memory sections loaded on demand with real project documents and two local models: does the result of E000023 hold?",
+  "upload_type": "dataset",
+  "description": "Loading only the best-matching sections of a memory file saves tokens but can miss answers. This experiment tests that trade-off on real documents: the READMEs of 12 concluded experiments of this repository, split into sections, with 46 question pairs (a question that reuses the file's words and a paraphrase) written and filtered by a local model, and two local models (Qwen2.5-7B-Instruct-AWQ and Phi-4-mini-instruct). Loading the 2 top BM25 sections used 86% fewer tokens than the whole file and was as accurate on lexical questions (87.0% against 78.3% for Qwen, 82.6% against 82.6% for Phi), but lost 11 to 17 points on paraphrased questions (65.2% and 58.7% against 76.1%); a model-selected section was no better. The pre-registered hypothesis was not supported because no equivalence was shown and none of the four comparisons passed Holm correction with 46 pairs. Code in this record is released under the MIT License; text and results under CC BY 4.0.",
+  "creators": [
+    {
+      "name": "Gomes de Barros, Vinicius",
+      "orcid": "0009-0008-5124-9603"
+    }
+  ],
+  "keywords": [
+    "memory files",
+    "retrieval",
+    "BM25",
+    "real documents",
+    "Phi-4-mini",
+    "Qwen2.5"
+  ],
+  "license": "cc-by-4.0",
+  "version": "1.0.0",
+  "publication_date": "2026-12-29"
+}

@@ -1,0 +1,99 @@
+{
+ "qwen_always": {
+  "lexical": 78.26086956521739,
+  "lexical_ctx": 100.0,
+  "lexical_tok": 4203.5,
+  "paraphrased": 76.08695652173914,
+  "paraphrased_ctx": 100.0,
+  "paraphrased_tok": 4203.5
+ },
+ "qwen_bm25_k1": {
+  "lexical": 89.13043478260869,
+  "lexical_ctx": 84.78260869565217,
+  "lexical_tok": 243.8913043478261,
+  "paraphrased": 67.3913043478261,
+  "paraphrased_ctx": 65.21739130434783,
+  "paraphrased_tok": 283.39130434782606
+ },
+ "qwen_bm25_k2": {
+  "lexical": 86.95652173913044,
+  "lexical_ctx": 89.13043478260869,
+  "lexical_tok": 580.804347826087,
+  "paraphrased": 65.21739130434783,
+  "paraphrased_ctx": 69.56521739130434,
+  "paraphrased_tok": 555.1739130434783
+ },
+ "qwen_llm_select": {
+  "lexical": 56.52173913043478,
+  "lexical_ctx": 52.17391304347826,
+  "lexical_tok": 1064.2608695652175,
+  "paraphrased": 63.04347826086957,
+  "paraphrased_ctx": 54.347826086956516,
+  "paraphrased_tok": 1036.3260869565217
+ },
+ "qwen_h1": {
+  "diff": 0.08695652173913043,
+  "ci90": [
+   0.0,
+   0.17391304347826086
+  ],
+  "equivalent": false
+ },
+ "phi_always": {
+  "lexical": 82.6086956521739,
+  "lexical_ctx": 100.0,
+  "lexical_tok": 4203.5,
+  "paraphrased": 76.08695652173914,
+  "paraphrased_ctx": 100.0,
+  "paraphrased_tok": 4203.5
+ },
+ "phi_bm25_k1": {
+  "lexical": 84.78260869565217,
+  "lexical_ctx": 84.78260869565217,
+  "lexical_tok": 243.8913043478261,
+  "paraphrased": 63.04347826086957,
+  "paraphrased_ctx": 65.21739130434783,
+  "paraphrased_tok": 283.39130434782606
+ },
+ "phi_bm25_k2": {
+  "lexical": 82.6086956521739,
+  "lexical_ctx": 89.13043478260869,
+  "lexical_tok": 580.804347826087,
+  "paraphrased": 58.69565217391305,
+  "paraphrased_ctx": 69.56521739130434,
+  "paraphrased_tok": 555.1739130434783
+ },
+ "phi_llm_select": {
+  "lexical": 69.56521739130434,
+  "lexical_ctx": 67.3913043478261,
+  "lexical_tok": 1058.108695652174,
+  "paraphrased": 67.3913043478261,
+  "paraphrased_ctx": 63.04347826086957,
+  "paraphrased_tok": 1075.304347826087
+ },
+ "phi_h1": {
+  "diff": 0.0,
+  "ci90": [
+   -0.08695652173913043,
+   0.08695652173913043
+  ],
+  "equivalent": false
+ },
+ "h2_qwen_bm25_k2 < always": {
+  "p_holm": 0.9052734374999998,
+  "confirmed": false
+ },
+ "h2_qwen_llm_select > bm25_k2": {
+  "p_holm": 1.0,
+  "confirmed": false
+ },
+ "h2_phi_bm25_k2 < always": {
+  "p_holm": 0.154296875,
+  "confirmed": false
+ },
+ "h2_phi_llm_select > bm25_k2": {
+  "p_holm": 0.90899658203125,
+  "confirmed": false
+ },
+ "h": false
+}
